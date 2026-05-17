@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.clzql.spring_admin.mapper.TeacherMapper">
+    <!-- 定义 paperQuestion 的结果映射 -->
+    <resultMap id="paperQuestionResultMap" type="org.clzql.spring_admin.dto.PaperQuestion">
+        <id column="paper_id" property="paperId"/>
+        <result column="paper_name" property="paperName"/>
+        <!-- 集合属性的映射 -->
+        <collection property="questionBanks" ofType="org.clzql.spring_admin.entity.QuestionBank" javaType="java.util.List">
+            <!-- 直接映射复合主键中的属性 -->
+            <id column="question_id" property="id.questionId"/>
+            <id column="question_type_id" property="id.questionTypeId"/>
+            <result column="stem" property="stem"/>
+            <result column="diagnosis_answer" property="diagnosisAnswer"/>
+            <result column="prescription_answer" property="prescriptionAnswer"/>
+            <result column="diagnosis_score" property="diagnosisScore"/>
+            <result column="prescription_score" property="prescriptionScore"/>
+            <result column="score" property="score"/>
+            <result column="is_enabled" property="isEnabled"/>
+        </collection>
+    </resultMap>
+
+    <select id="getPaperQuestions" resultMap="paperQuestionResultMap">
+        SELECT
+            p.paper_id,
+            p.paper_name,
+            q.question_id,
+            q.question_type_id,
+            q.stem,
+            q.diagnosis_answer,
+            q.prescription_answer,
+            q.diagnosis_score,
+            q.prescription_score,
+            q.score,
+            q.is_enabled
+        FROM
+            papers p
+                JOIN questions qs ON p.paper_id = qs.paper_id
+                JOIN question_bank q ON qs.question_id = q.question_id
+                AND qs.question_type_id = q.question_type_id
+        WHERE
+            p.paper_id = #{PaperId}
+    </select>
+
+</mapper>

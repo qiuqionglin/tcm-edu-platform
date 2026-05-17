@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.clzql.spring_admin.mapper.QuestionTypeMapper">
+
+    <select id="getMaxQuestionTypeId" resultType="long">
+        SELECT COALESCE(MAX(question_type_id), 0) AS MaxID
+        FROM question_types
+    </select>
+
+    <insert id="addQuestionType" useGeneratedKeys="true">
+        INSERT INTO question_types (question_type_name, question_count, is_enabled)
+        VALUES ( #{QuestionTypeName}, 0, 0)
+    </insert>
+
+    <update id="updateQuestionTypeIsEnabled" parameterType="map">
+        UPDATE question_types
+        SET is_enabled = CASE
+                            WHEN is_enabled = 1 THEN 0
+                            WHEN is_enabled = 0 THEN 1
+            END
+        WHERE question_type_id = #{QuestionTypeID}
+    </update>
+
+</mapper>

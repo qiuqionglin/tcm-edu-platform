@@ -1,0 +1,33 @@
+# Archives kept as original source backups
+*.zip
+*.rar
+*.7z
+
+# Dependency directories
+node_modules/
+
+# Build outputs
+dist/
+target/
+build/
+out/
+
+# Runtime logs
+*.log
+logs/
+
+# Local environment files
+.env.local
+.env.*.local
+application-local.yml
+application-*.local.yml
+
+# IDE and OS metadata
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Maven wrapper cache
+.mvn/wrapper/maven-wrapper.jar

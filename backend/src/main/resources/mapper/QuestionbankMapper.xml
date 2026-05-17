@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.clzql.spring_admin.mapper.QuestionBankMapper">
+
+    <resultMap id="QuestionbankResultMap" type="org.clzql.spring_admin.entity.QuestionBank">
+        <id column="question_id" property="id.questionId" />
+        <id column="question_type_id" property="id.questionTypeId" />
+        <result column="stem" property="stem" />
+        <result column="diagnosis_answer" property="diagnosisAnswer" />
+        <result column="prescription_answer" property="prescriptionAnswer" />
+        <result column="diagnosis_score" property="diagnosisScore" />
+        <result column="prescription_score" property="prescriptionScore" />
+        <result column="score" property="score" />
+        <result column="is_enabled" property="isEnabled" />
+        <result column="question_type_name" property="questionTypeName" />
+    </resultMap>
+
+    <insert id="insertQuestionbank" useGeneratedKeys="true" keyProperty="id.questionId">
+        INSERT INTO question_bank (question_id, question_type_id, stem, diagnosis_answer, prescription_answer, diagnosis_score, prescription_score, score, is_enabled)
+        VALUES (#{id.questionId}, #{id.questionTypeId}, #{stem}, #{diagnosisAnswer}, #{prescriptionAnswer}, #{diagnosisScore}, #{prescriptionScore}, #{score}, #{isEnabled})
+    </insert>
+
+    <select id="getQuestionbankById" resultMap="QuestionbankResultMap" parameterType="org.clzql.spring_admin.dto.questionBankPk">
+        SELECT * FROM question_bank WHERE question_id = #{questionId} AND question_type_id = #{questionTypeId}
+    </select>
+
+    <!-- 查询当前最大的 QuestionId -->
+    <select id="getMaxQuestionId" resultType="long" parameterType="long">
+        SELECT COALESCE(MAX(question_id), 0) AS MaxID
+        FROM question_bank
+        WHERE question_type_id = #{questionTypeId}
+    </select>
+
+    <select id="getAllQuestions" resultMap="QuestionbankResultMap">
+        SELECT
+            a.question_type_id,
+            b.question_type_name,
+            a.question_id,
+            a.stem,
+            a.diagnosis_answer,
+            a.prescription_answer,
+            a.diagnosis_score,
+            a.prescription_score,
+            a.score,
+            a.is_enabled
+        FROM
+            question_bank AS a
+                JOIN
+            question_types AS b ON a.question_type_id = b.question_type_id
+        WHERE b.is_enabled=1
+    </select>
+
+    <select id="getAllQuestionsByQuestionType" resultMap="QuestionbankResultMap">
+        SELECT
+            a.question_type_id,
+            b.question_type_name,
+            a.question_id,
+            a.stem,
+            a.diagnosis_answer,
+            a.prescription_answer,
+            a.diagnosis_score,
+            a.prescription_score,
+            a.score,
+            a.is_enabled
+        FROM
+            question_bank AS a
+                JOIN
+            question_types AS b ON a.question_type_id = b.question_type_id
+        WHERE a.question_type_id = #{questionTypeId}
+        AND b.is_enabled=1
+    </select>
+
+<!--    <update id="changeUseState" parameterType="map">-->
+<!--        UPDATE question_bank-->
+<!--        SET is_enabled = CASE-->
+<!--                            WHEN is_enabled = 1 THEN 0-->
+<!--                            WHEN is_enabled = 0 THEN 1-->
+<!--            END-->
+<!--        WHERE question_type_id = #{questionTypeID} AND question_id = #{questionID}-->
+<!--    </update>-->
+
+</mapper>
